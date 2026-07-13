@@ -1,0 +1,29 @@
+{
+  "package": "grit-task-first-integration",
+  "version": "v0.2.0",
+  "installedAt": "2026-07-13T15:22:42.524Z",
+  "repoRoot": "/workspaces/Grit",
+  "protectedTaskUi": {
+    "shared/ui/src/commonMain/kotlin/com/shub39/grit/shared/ui/task/ui/TasksPage.kt": {
+      "before": "f0ffa07841c1884dcbd35585569d42ed5be11693a339f7d6f1c57c5448ecdd44",
+      "after": "f0ffa07841c1884dcbd35585569d42ed5be11693a339f7d6f1c57c5448ecdd44"
+    },
+    "shared/ui/src/commonMain/kotlin/com/shub39/grit/shared/ui/task/ui/section/TaskList.kt": {
+      "before": "5a323342289cc08c61953ea314f196a5bdc573ca6227b463a4a3f2ab9b5146d4",
+      "after": "5a323342289cc08c61953ea314f196a5bdc573ca6227b463a4a3f2ab9b5146d4"
+    },
+    "shared/ui/src/commonMain/kotlin/com/shub39/grit/shared/ui/task/ui/component/TaskCard.kt": {
+      "before": "790448d2e0ab966e489bbba480afad31597813d89da356cfc67c0bd1b4b6c335",
+      "after": "790448d2e0ab966e489bbba480afad31597813d89da356cfc67c0bd1b4b6c335"
+    },
+    "shared/ui/src/commonMain/kotlin/com/shub39/grit/shared/ui/task/ui/component/TaskUpsertSheet.kt": {
+      "before": "feacde42921c5a9ae8a0ad353347de4ccaab5b8294991e852677509e37402410",
+      "after": "feacde42921c5a9ae8a0ad353347de4ccaab5b8294991e852677509e37402410"
+    }
+  },
+  "installedFiles": [
+    "shared/core/src/commonMain/kotlin/com/shub39/grit/core/tasks/integration/ExternalTaskBridge.kt",
+    "shared/core/src/commonMain/kotlin/com/shub39/grit/core/tasks/integration/TrailRunnerTaskAdapter.kt"
+  ],
+  "removedLegacyTrainingFiles": []
+}
