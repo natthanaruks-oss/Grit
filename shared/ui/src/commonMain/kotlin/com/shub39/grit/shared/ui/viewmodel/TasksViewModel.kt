@@ -23,6 +23,9 @@ import com.shub39.grit.core.interfaces.SettingsDatastore
 import com.shub39.grit.core.tasks.Category
 import com.shub39.grit.core.tasks.CategoryColors
 import com.shub39.grit.core.tasks.TaskRepo
+import com.shub39.grit.core.tasks.integration.ExternalTaskBridge
+import com.shub39.grit.core.tasks.integration.TrailRunnerPlanTask
+import com.shub39.grit.core.tasks.integration.TrailRunnerTaskAdapter
 import com.shub39.grit.shared.ui.task.TaskAction
 import com.shub39.grit.shared.ui.task.TaskState
 import kotlinx.coroutines.Job
@@ -52,6 +55,7 @@ class TasksViewModel(
 
     private var savedJob: Job? = null
     private var observerJob: Job? = null
+    private val trailRunnerTaskAdapter = TrailRunnerTaskAdapter(ExternalTaskBridge(repo))
 
     private val _state = MutableStateFlow(TaskState())
 
@@ -59,6 +63,7 @@ class TasksViewModel(
         _state
             .asStateFlow()
             .onStart {
+                seedTrailRunnerTasksForSmokeTest()
                 observeTasks()
                 observeDatastore()
 
@@ -151,6 +156,35 @@ class TasksViewModel(
                     }
                     .launchIn(this)
             }
+    }
+
+    /**
+     * Temporary Phase 2 smoke test.
+     *
+     * Uses Grit's normal TaskRepo and deterministic external IDs, so reopening the app does not
+     * create duplicates and the existing task UI remains the only interaction surface.
+     */
+    private suspend fun seedTrailRunnerTasksForSmokeTest() {
+        trailRunnerTaskAdapter.syncPlan(
+            plan =
+                listOf(
+                    TrailRunnerPlanTask(
+                        workoutId = "smoke-easy-run",
+                        title = "Easy Run 8 km",
+                        plannedStart = null,
+                    ),
+                    TrailRunnerPlanTask(
+                        workoutId = "smoke-mobility",
+                        title = "Mobility 15 min",
+                        plannedStart = null,
+                    ),
+                    TrailRunnerPlanTask(
+                        workoutId = "smoke-long-run",
+                        title = "Long Run 18 km",
+                        plannedStart = null,
+                    ),
+                )
+        )
     }
 
     private suspend fun rescheduleAllTasks() {

@@ -1,0 +1,13 @@
+{
+  "version": "0.3.0",
+  "installedAt": "2026-07-14T04:29:04.873Z",
+  "target": "shared/ui/src/commonMain/kotlin/com/shub39/grit/shared/ui/viewmodel/TasksViewModel.kt",
+  "originalSha256": "7d1c6cf96bbba21a071a277aeffad8411a92aa6b96f31506cd1068c281cf3d44",
+  "updatedSha256": "626d8b6ae0f7b6a8ce346f8da6e05e327cc0ae6eb33320a03ae41c9420168445",
+  "purpose": "Visible Training category smoke test using Grit's existing TaskRepo and UI",
+  "seededExternalIds": [
+    "smoke-easy-run",
+    "smoke-mobility",
+    "smoke-long-run"
+  ]
+}
