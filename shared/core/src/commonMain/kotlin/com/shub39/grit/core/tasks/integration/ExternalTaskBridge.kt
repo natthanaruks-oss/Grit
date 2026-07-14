@@ -1,10 +1,18 @@
 /*
- * Copyright (C) 2026
+ * Copyright (C) 2026  Shubham Gorai
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 package com.shub39.grit.core.tasks.integration
 
@@ -56,11 +64,12 @@ class ExternalTaskBridge(private val taskRepo: TaskRepo) {
         val category =
             existingCategory
                 ?: Category(
-                    id = categoryId,
-                    name = draft.categoryName.trim(),
-                    index = (categories.maxOfOrNull { it.index } ?: -1) + 1,
-                    color = draft.categoryColor,
-                ).also { taskRepo.upsertCategory(it) }
+                        id = categoryId,
+                        name = draft.categoryName.trim(),
+                        index = (categories.maxOfOrNull { it.index } ?: -1) + 1,
+                        color = draft.categoryColor,
+                    )
+                    .also { taskRepo.upsertCategory(it) }
 
         val taskId = stableExternalId("task", draft.source, draft.externalId)
         val existing = taskRepo.getTaskById(taskId)
@@ -114,7 +123,8 @@ class ExternalTaskBridge(private val taskRepo: TaskRepo) {
         val results = upsertAll(drafts)
         if (pruneMissing) {
             val categoryId = stableExternalId("category", source, categoryName)
-            val retained = drafts.mapTo(mutableSetOf()) { stableExternalId("task", source, it.externalId) }
+            val retained =
+                drafts.mapTo(mutableSetOf()) { stableExternalId("task", source, it.externalId) }
             taskRepo
                 .getTasks()
                 .asSequence()
@@ -130,11 +140,7 @@ class ExternalTaskBridge(private val taskRepo: TaskRepo) {
         return existing.copy(status = completed).also { taskRepo.upsertTask(it) }
     }
 
-    suspend fun reschedule(
-        source: String,
-        externalId: String,
-        reminder: LocalDateTime?,
-    ): Task? {
+    suspend fun reschedule(source: String, externalId: String, reminder: LocalDateTime?): Task? {
         val id = stableExternalId("task", source, externalId)
         val existing = taskRepo.getTaskById(id) ?: return null
         return existing.copy(reminder = reminder).also { taskRepo.upsertTask(it) }
